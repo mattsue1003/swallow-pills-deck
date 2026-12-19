@@ -1,0 +1,607 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>吞藥不卡關：3 招輕鬆吞藥｜社區互動學習</title>
+<meta name="claude:search" content="社區衛教用的互動網頁簡報，依 YouTube 影片的時間段落分段播放吞藥技巧，每段看完揭曉重點。包含水瓶法、低頭法、果凍糊法三種吞藥方法，並有選擇題、排序、分類、找錯、填空與承諾牆等團體互動，左右鍵換頁、累積星星計分。">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+/* ======================================================
+   教案內容在下方 <script> 最上面的 DECK 物件；引擎在後面
+   ====================================================== */
+:root{
+  /* 配色參考 webtech.com.tw：紫 #633DF4、桃紅 #D8427E、橘紅按鈕 #F44635、淺灰底 #F8F8F8 */
+  --orange:#F44635;--amber:#D8427E;--teal:#633DF4;--ink:#25233A;
+  --theme:#633DF4;--paper:#F8F8F8;--soft:#F1ECFF;--ok:#1FA45B;--bad:#E5383B;
+  --grad:linear-gradient(120deg,#633DF4 0%,#9B3FD0 50%,#D8427E 100%);
+  --shadow:2px 2px 12px rgba(0,0,0,.14);
+  --font:"Noto Sans TC","Microsoft JhengHei","PingFang TC","Heiti TC",sans-serif;
+}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%;background:#0d2429;overflow:hidden;font-family:var(--font);color:var(--ink)}
+button{font:inherit;cursor:pointer;color:inherit}
+#viewport{position:fixed;inset:0 0 64px 0;overflow:hidden}
+#stage{width:1600px;height:900px;position:absolute;left:50%;top:50%;transform-origin:center center}
+.slide{position:absolute;inset:0;background:var(--paper);padding:56px 72px 48px;display:none;flex-direction:column;overflow:hidden}
+.slide.on{display:flex}
+.tag{display:inline-block;align-self:flex-start;background:var(--theme);color:#fff;font-weight:700;font-size:26px;padding:6px 20px;border-radius:999px;margin-bottom:14px}
+h1{font-size:62px;line-height:1.15;margin:0 0 14px;font-weight:900}
+.lead{font-size:32px;line-height:1.5;margin:0 0 22px;color:#2c4a50}
+.src{font-size:20px;color:#6b7f83;margin-top:auto;padding-top:10px}
+.body{flex:1;display:flex;flex-direction:column;min-height:0}
+.row{display:flex;gap:28px;flex:1;min-height:0}
+.card{background:#fff;border-radius:22px;padding:26px 30px;box-shadow:0 4px 0 rgba(18,52,59,.10);border:3px solid #F1E2CC}
+.btn{background:var(--orange);color:#fff;border:0;border-radius:16px;font-size:30px;font-weight:800;padding:14px 30px}
+.btn.alt{background:var(--teal)}
+.btn.ghost{background:#fff;color:var(--ink);border:3px solid #d9c8ad}
+.btn:focus-visible,.opt:focus-visible,.chip:focus-visible{outline:5px solid var(--amber);outline-offset:3px}
+.btns{display:flex;gap:16px;flex-wrap:wrap;margin-top:18px}
+
+/* cover / section */
+.cover{background:var(--theme);color:#fff;justify-content:center}
+.cover h1{font-size:96px;color:#fff}
+.cover .lead{color:#E6F4F1;font-size:38px}
+.cover .pill{background:var(--amber);color:var(--ink);font-weight:900;font-size:30px;padding:8px 24px;border-radius:999px;align-self:flex-start;margin-bottom:24px}
+.cover .meta{font-size:26px;color:#cfe9e4;margin-top:30px;line-height:1.6}
+.cover .pills3{display:flex;gap:22px;margin-top:34px}
+.cover .pills3 div{background:#fff;color:var(--ink);border-radius:22px;padding:20px 28px;font-size:32px;font-weight:800}
+.cover .pills3 small{display:block;font-size:22px;font-weight:600;color:#4b6a70}
+.section{background:var(--orange);color:#fff;justify-content:center}
+.section h1{color:#fff;font-size:80px}
+.section .lead{color:#fff3ea;font-size:36px}
+
+/* timeline */
+.tl{display:flex;gap:8px;margin:-24px -20px 20px;}
+.tl div{flex:1;border-radius:10px;padding:6px 10px;font-size:19px;background:#EFE4D2;color:#6b5a40;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:700}
+.tl div.cur{background:var(--theme);color:#fff}
+.tl div.done{background:#CFE6E2;color:#21545b}
+
+/* video slide */
+.vwrap{display:flex;gap:34px;flex:1;min-height:0}
+.vleft{flex:1.6;display:flex;flex-direction:column;gap:16px}
+.poster{position:relative;border-radius:24px;overflow:hidden;background:#173f46 center/cover no-repeat;aspect-ratio:16/9;border:0;padding:0;width:100%}
+.poster::after{content:"";position:absolute;inset:0;background:rgba(10,30,34,.45)}
+.poster .play{position:absolute;inset:0;display:grid;place-items:center;z-index:1;color:#fff;font-size:34px;font-weight:900;text-shadow:0 2px 8px #0008}
+.poster .play i{display:block;width:130px;height:130px;border-radius:50%;background:var(--orange);margin:0 auto 14px;position:relative;font-style:normal}
+.poster .play i::after{content:"";position:absolute;left:52px;top:36px;border-left:44px solid #fff;border-top:29px solid transparent;border-bottom:29px solid transparent}
+.range{font-size:28px;font-weight:800;color:var(--theme)}
+.vright{flex:1;display:flex;flex-direction:column;gap:16px}
+.watch{background:var(--soft);border-radius:22px;padding:16px 24px;font-size:28px;line-height:1.5}
+.watch b{color:var(--orange)}
+.keys{flex:1;display:flex;flex-direction:column;gap:10px}
+.keys .k{flex:1;display:block;align-content:center;background:#fff;border-radius:18px;border-left:12px solid var(--amber);padding:12px 22px;font-size:27px;line-height:1.4;box-shadow:0 3px 0 rgba(18,52,59,.08)}
+.keys.hide .k{visibility:hidden}
+.reveal{align-self:flex-start}
+
+/* points */
+.grid{display:grid;gap:24px;flex:1;min-height:0;align-content:stretch}
+.pt{background:#fff;border-radius:22px;padding:24px 28px;border-top:12px solid var(--teal);box-shadow:0 4px 0 rgba(18,52,59,.08)}
+.pt h3{margin:0 0 10px;font-size:36px}
+.pt p{margin:0;font-size:28px;line-height:1.5}
+.pt:nth-child(2){border-top-color:var(--orange)}.pt:nth-child(3){border-top-color:var(--amber)}.pt:nth-child(4){border-top-color:var(--ink)}
+
+/* choice / vote */
+.q{font-size:40px;font-weight:800;margin:6px 0 24px;line-height:1.4}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.opt{background:#fff;border:4px solid #E3D3BA;border-radius:22px;padding:24px 28px;font-size:34px;font-weight:700;text-align:left;display:flex;gap:18px;align-items:center;line-height:1.35}
+.opt .L{flex:none;width:58px;height:58px;border-radius:50%;background:var(--theme);color:#fff;display:grid;place-items:center;font-size:30px}
+.opt.right{border-color:var(--ok);background:#E7F6EC}
+.opt.wrong{border-color:var(--bad);background:#FBE9E9}
+.opt .cnt{margin-left:auto;font-size:40px;font-weight:900;color:var(--orange);min-width:60px;text-align:right}
+
+/* order */
+.ord{display:flex;flex-direction:column;gap:10px;flex:1}
+.ord .it{display:flex;align-items:center;gap:20px;background:#fff;border:4px solid #E3D3BA;border-radius:20px;padding:9px 22px;font-size:30px;font-weight:700;text-align:left;line-height:1.3}
+.ord .n{flex:none;width:52px;height:52px;border-radius:14px;background:#EFE4D2;display:grid;place-items:center;font-size:32px;font-weight:900;color:#a0896a}
+.ord .it.picked .n{background:var(--orange);color:#fff}
+.ord .it.right{border-color:var(--ok)}.ord .it.wrong{border-color:var(--bad)}
+
+/* sort */
+.chips{display:flex;flex-wrap:wrap;gap:14px;margin-bottom:20px}
+.chip{background:#fff;border:4px solid #E3D3BA;border-radius:16px;padding:12px 22px;font-size:30px;font-weight:800}
+.chip.sel{border-color:var(--orange);background:#FFF0E8}
+.chip.right{border-color:var(--ok);background:#E7F6EC}.chip.wrong{border-color:var(--bad);background:#FBE9E9}
+.bins{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;flex:1;min-height:0}
+.bin{background:#fff;border:4px dashed #C9B497;border-radius:22px;padding:16px;display:flex;flex-direction:column;gap:10px;text-align:left;align-items:stretch}
+.bin>b{font-size:32px;display:block;text-align:center;padding:6px;border-radius:12px;background:var(--soft)}
+.bin .chip{font-size:26px;padding:8px 16px}
+
+/* spot */
+.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;flex:1;min-height:0}
+.sc{background:#fff;border:4px solid #E3D3BA;border-radius:22px;font-size:34px;font-weight:800;padding:18px;display:grid;place-items:center;text-align:center;line-height:1.35;position:relative}
+.sc.w{border-color:var(--bad);background:#FBE9E9}
+.sc.d{border-color:var(--ok);background:#E7F6EC}
+.sc .mk{position:absolute;top:8px;right:14px;font-size:34px}
+.bar{margin-top:18px;background:var(--ink);color:#fff;border-radius:18px;padding:16px 24px;font-size:28px;min-height:84px;line-height:1.45}
+.bar b{color:var(--amber)}
+
+/* fill */
+.lines{display:flex;flex-direction:column;gap:22px;margin:10px 0 26px}
+.ln{font-size:38px;font-weight:700;line-height:1.6;background:#fff;border-radius:20px;padding:16px 26px}
+.blank{display:inline-block;min-width:150px;border:0;border-bottom:5px solid var(--orange);background:#FFF0E8;border-radius:10px 10px 0 0;font-size:38px;font-weight:900;padding:0 14px;text-align:center;color:var(--orange)}
+.blank.act{background:#FFE0CF}
+.blank.right{color:var(--ok);border-color:var(--ok);background:#E7F6EC}.blank.wrong{color:var(--bad);border-color:var(--bad);background:#FBE9E9}
+.bank{display:flex;flex-wrap:wrap;gap:16px}
+.bank .chip.used{opacity:.35}
+
+/* reflect / pledge */
+.ref{display:grid;grid-template-columns:1fr 1fr;gap:24px;flex:1}
+.ref .card h3{margin:0 0 8px;font-size:36px;color:var(--orange)}
+.ref .card p{margin:0;font-size:30px;line-height:1.5}
+.pl{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;flex:1}
+.pl button{background:#fff;border:4px solid #E3D3BA;border-radius:22px;font-size:30px;font-weight:800;padding:16px;line-height:1.4}
+.pl button.on{background:var(--amber);border-color:var(--orange)}
+.pl button.on::before{content:"✔ ";color:var(--ink)}
+
+/* score */
+.big{font-size:150px;font-weight:900;color:var(--orange);line-height:1}
+
+/* nav */
+#nav{position:fixed;left:0;right:0;bottom:0;height:64px;background:var(--ink);color:#fff;display:flex;align-items:center;gap:10px;padding:0 14px;font-size:20px;z-index:20}
+#nav button{background:#21515a;border:0;border-radius:10px;color:#fff;padding:9px 16px;font-size:20px;font-weight:700}
+#nav button:hover{background:var(--teal)}
+#nav .sp{flex:1}
+#nav #pg{min-width:90px;text-align:center}
+#nav #stars{color:var(--amber);font-weight:900;font-size:22px}
+
+/* overlays */
+.ov{position:fixed;inset:0;background:rgba(8,24,28,.72);display:none;place-items:center;z-index:40}
+.ov.on{display:grid}
+#ans .box{background:#fff;border-radius:30px;padding:40px 50px;width:min(1000px,90vw);max-height:86vh;overflow:auto;text-align:center;border-top:16px solid var(--orange)}
+#ans .ttl{font-size:52px;font-weight:900;margin-bottom:14px}
+#ans .ttl.g{color:var(--ok)}#ans .ttl.r{color:var(--bad)}#ans .ttl.n{color:var(--theme)}
+#ans .msg{font-size:30px;line-height:1.6;text-align:left}
+#ans .msg ol{margin:8px 0;padding-left:1.4em}
+#note{position:fixed;right:16px;bottom:76px;width:min(560px,92vw);max-height:60vh;overflow:auto;background:#fffdf0;border:3px solid var(--amber);border-radius:18px;padding:18px 22px;font-size:19px;line-height:1.7;z-index:30;display:none;box-shadow:0 10px 30px #0006}
+#note.on{display:block}
+#note h4{margin:0 0 6px;color:var(--orange);font-size:20px}
+#toc .box{background:#fff;border-radius:26px;padding:30px 36px;width:min(1000px,92vw);max-height:84vh;overflow:auto}
+#toc h2{margin:0 0 14px;font-size:34px}
+#toc .seg{display:flex;flex-direction:column;gap:8px}
+#toc button{text-align:left;background:#F7F0E4;border:0;border-radius:12px;padding:12px 18px;font-size:22px;font-weight:700}
+#toc button.v{background:#DDEFEC}
+#toc button:hover{background:var(--amber)}
+#vid .box{width:min(1400px,94vw);display:flex;flex-direction:column;gap:14px}
+#vid .frame{aspect-ratio:16/9;background:#000;border-radius:16px;overflow:hidden}
+#vid iframe{width:100%;height:100%;border:0}
+#vid .vb{display:flex;gap:14px;align-items:center;color:#fff;font-size:22px;flex-wrap:wrap}
+#vid .vb a{color:var(--ink);background:var(--amber);text-decoration:none;font-weight:800;padding:10px 20px;border-radius:12px}
+#vid .vb .sp{flex:1}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+/* ===== 米洛風格覆寫：漸層主視覺、白卡片、柔和陰影、膠囊按鈕 ===== */
+html,body{background:#E9E7F2}
+.slide{background:radial-gradient(circle at 100% 0%,rgba(99,61,244,.10),rgba(99,61,244,0) 340px),var(--paper)}
+.tag{background:var(--grad);border-radius:30px;padding:6px 24px;box-shadow:var(--shadow)}
+h1{color:var(--ink)}
+h1::after{content:"";display:block;width:90px;height:7px;border-radius:4px;background:var(--grad);margin-top:12px}
+.cover h1::after,.section h1::after,.slide>.tl+.tag+h1::after{display:none}
+.lead{color:#55536B}
+.card,.pt,.opt,.ord .it,.chip,.bin,.sc,.ln,.pl button,.keys .k{border-color:transparent;box-shadow:var(--shadow)}
+.card,.pt{border-radius:34px}
+.btn{border-radius:30px;box-shadow:0 6px 16px rgba(244,70,53,.28)}
+.btn.alt{background:var(--grad);box-shadow:0 6px 16px rgba(99,61,244,.28)}
+.btn.ghost{border:2px solid #666;color:#666;box-shadow:none}
+.cover{background:radial-gradient(circle at 88% 8%,rgba(255,255,255,.20),rgba(255,255,255,0) 420px),radial-gradient(circle at 0% 100%,rgba(255,255,255,.08) 0 300px,rgba(255,255,255,0) 302px),var(--grad)}
+.section{background:radial-gradient(circle at 88% 8%,rgba(255,255,255,.18),rgba(255,255,255,0) 420px),linear-gradient(120deg,#D8427E 0%,#9B3FD0 55%,#633DF4 100%)}
+.cover .pill{background:#fff;color:var(--teal);border-radius:30px}
+.cover .lead,.section .lead{color:#F4EEFF}
+.cover .meta{color:#EDE4FF}
+.cover .pills3 div{border-radius:30px;box-shadow:0 10px 24px rgba(40,10,90,.25);color:var(--teal)}
+.cover .pills3 small{color:#7a6f96}
+.tl div{border-radius:30px;background:#ECE8F7;color:#7C76A0;text-align:center}
+.tl div.cur{background:var(--grad);color:#fff}
+.tl div.done{background:#DCD3FF;color:#4A33B8}
+.poster{border-radius:34px;box-shadow:var(--shadow)}
+.poster::after{background:linear-gradient(120deg,rgba(99,61,244,.55),rgba(216,66,126,.45))}
+.poster .play i{background:#fff}
+.poster .play i::after{border-left-color:var(--orange)}
+.range{color:var(--teal)}
+.watch{background:var(--soft);border-radius:24px;border-left:8px solid var(--teal)}
+.keys .k{border-left:10px solid var(--amber);border-radius:20px}
+.pt{border-top:0;border-left:0;position:relative;overflow:hidden;padding-top:34px}
+.pt::before{content:"";position:absolute;left:0;top:0;right:0;height:10px;background:var(--grad)}
+.pt h3{color:var(--teal)}
+.opt{border-radius:28px;border:3px solid transparent}
+.opt .L{background:var(--grad)}
+.opt:hover,.ord .it:hover,.chip:hover,.sc:hover,.pl button:hover{transform:translateY(-2px)}
+.opt,.ord .it,.chip,.sc,.pl button{transition:transform .15s}
+.ord .it{border-radius:24px;border:3px solid transparent}
+.ord .it.picked .n{background:var(--grad)}
+.ord .n{background:#ECE8F7;color:#9a93bd}
+.chip{border-radius:30px;border:3px solid transparent}
+.chip.sel{border-color:var(--teal);background:var(--soft)}
+.bin{border:3px dashed #C8BDF2;border-radius:30px;box-shadow:none;background:#fff}
+.bin>b{background:var(--grad);color:#fff;border-radius:30px}
+.sc{border-radius:28px;border:3px solid transparent}
+.bar{background:var(--ink);border-radius:24px}
+.bar b{color:#FF9FC4}
+.ln{border-radius:24px}
+.blank{border-bottom-color:var(--teal);background:var(--soft);color:var(--teal)}
+.blank.act{background:#DCD3FF}
+.ref .card h3{color:var(--amber)}
+.pl button{border-radius:28px;border:3px solid transparent}
+.pl button.on{background:var(--grad);color:#fff;border-color:transparent}
+.pl button.on::before{color:#fff}
+.big{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+#nav{background:#fff;color:var(--ink);box-shadow:0 -2px 12px rgba(0,0,0,.10);white-space:nowrap}
+#nav button{background:#F1ECFF;color:var(--teal);border-radius:30px;padding:9px 18px;white-space:nowrap;flex:none}
+#nav button:hover{background:var(--teal);color:#fff}
+#nav #next{background:var(--orange);color:#fff}
+#nav #stars{color:var(--amber);white-space:nowrap}
+#nav #pg{white-space:nowrap;flex:none}
+#nav #stars{flex:none}#nav .sp{flex:1 1 0;min-width:0}
+@media (max-width:760px){#nav .lb{display:none}#nav{gap:6px;padding:0 8px}#nav button{padding:9px 14px}}
+#ans .box{border-radius:34px;border-top:0;box-shadow:var(--shadow);position:relative;overflow:hidden}
+#ans .box::before{content:"";position:absolute;left:0;right:0;top:0;height:14px;background:var(--grad)}
+#ans .ttl.n{color:var(--teal)}
+.ov{background:rgba(37,35,58,.72)}
+#toc .box{border-radius:34px}
+#toc button{background:#F4F2F8;border-radius:20px}
+#toc button.v{background:var(--soft);color:var(--teal)}
+#toc button:hover{background:var(--grad);color:#fff}
+#vid .vb a{background:#fff;color:var(--teal);border-radius:30px}
+#note{border:0;border-radius:24px;background:#fff;box-shadow:0 10px 30px rgba(40,10,90,.3);border-top:8px solid var(--teal)}
+#note h4{color:var(--teal)}
+</style>
+</head>
+<body>
+<div id="viewport"><div id="stage"></div></div>
+
+<div id="nav">
+  <button id="prev" aria-label="上一頁">◀<span class="lb"> 上一頁</span></button>
+  <span id="pg">1 / 1</span>
+  <button id="next" aria-label="下一頁"><span class="lb">下一頁 </span>▶</button>
+  <span class="sp"></span>
+  <span id="stars">⭐ 0</span>
+  <button id="btoc" aria-label="目錄">📋<span class="lb"> 目錄</span></button>
+  <button id="bnote" aria-label="講師提示">📝<span class="lb"> 講師提示 (N)</span></button>
+  <button id="bfs" aria-label="全螢幕">⛶<span class="lb"> 全螢幕 (F)</span></button>
+</div>
+
+<div id="ans" class="ov" role="dialog" aria-modal="true"><div class="box"><div class="ttl"></div><div class="msg"></div><div class="btns" style="justify-content:center"><button class="btn" id="ansok">知道了</button></div></div></div>
+<div id="toc" class="ov" role="dialog" aria-modal="true"><div class="box"><h2>目錄（藍色＝影片段落）</h2><div class="seg"></div><div class="btns"><button class="btn ghost" id="tocx">關閉</button></div></div></div>
+<div id="vid" class="ov" role="dialog" aria-modal="true"><div class="box"><div class="frame"></div><div class="vb"><span class="vt"></span><span class="sp"></span><a class="yt" href="#" target="_blank" rel="noopener">在 YouTube 開啟這段 ↗</a><button class="btn ghost" id="vidx">關閉影片</button></div></div></div>
+<aside id="note"><h4>講師提示</h4><div></div></aside>
+
+<script>
+/* =====================  教案內容 DECK  ===================== */
+const VID = "Qt2IaS8B26Y";
+const SEGS = [
+  {id:"A", s:0,   e:62,  t:"開場：別怕吞藥"},
+  {id:"B", s:62,  e:121, t:"第一招 水瓶法"},
+  {id:"C", s:121, e:162, t:"第二招 低頭法"},
+  {id:"D", s:162, e:193, t:"果凍糊＆給家長"},
+  {id:"E", s:193, e:245, t:"第三招 果凍糊法"},
+  {id:"F", s:245, e:0,   t:"重點總結"}
+];
+const DECK = {
+  title:"吞藥不卡關",
+  slides:[
+  {t:"cover", pill:"社區用藥安全小教室", h:"吞藥不卡關<br>3 招輕鬆吞藥", lead:"跟著影片一段一段看，邊看邊練、邊玩邊記",
+   three:[["水瓶法","會沉的藥"],["低頭法","會浮的膠囊"],["果凍糊法","藥粉、怕苦"]],
+   meta:"影片：大天使 Peggie〈吃藥吞藥丸訣竅 學會這3招，從此不怕吞藥藥〉（YouTube）<br>操作：←→ 換頁｜N 講師提示｜F 全螢幕",
+   note:"開場先問大家：「今天有誰早上已經吃過藥？」舉手的人多半不少，讓大家知道這堂課跟每個人都有關。<br>課前請先測試影片能否播放：用 Chrome 開啟本檔，按任一段影片。若畫面出現錯誤（例如錯誤 153），按右下角「在 YouTube 開啟這段」即可從該時間點播放。"},
+
+  {t:"vote", tag:"暖身投票", h:"吃藥這件事，你最常卡在哪裡？",
+   q:"請舉手，講師幫忙計票（沒有標準答案）",
+   opts:["藥丸太大顆，吞不下去","膠囊黏在喉嚨卡卡的","藥粉太苦，一吃就想吐","我還好，但家人很怕吃藥"],
+   note:"這題刻意沒有標準答案，只是暖身。逐項唸出，請大家舉手，點選項就會＋1（點右邊數字可以減回來）。<br>計完票順口說：「今天這三種狀況，影片剛好各有一招。」把最多票的那一項記起來，後面講到那一招時特別點名呼應。"},
+
+  {t:"video", seg:"A", tag:"影片段落 ①", h:"先放下害怕",
+   watch:"看的時候請注意：講者說「會做哪兩件事，就會吞藥」？",
+   keys:["會吃飯、會喝珍珠奶茶，就有吞藥的能力","多數人是<b>心裡緊張</b>，喉嚨跟著收緊才吞不下","想練習的人，可以先用<b>小顆的糖果</b>試試看","練習要<b>坐著</b>；平常吃東西容易嗆到的人，先問醫師"],
+   note:"播放前先唸右邊的「看的時候請注意」，讓大家帶著問題看。<br>播完先問：「她說會做哪兩件事就會吞藥？」（吃飯、喝珍奶）答對的人給掌聲，再按「揭曉本段重點」。<br>安全補充：糖果練習要坐著、選小顆、旁邊有人；有吞嚥困難或常嗆咳的長輩不要自己練，請先問醫師或語言治療師。"},
+
+  {t:"choice", tag:"想一想", h:"吞不下藥，最常見的原因是？",
+   q:"依照影片的說法，大多數人吞不下藥，主要是因為……",
+   opts:["喉嚨天生比較窄","心裡緊張害怕","藥丸做得太大","水喝得不夠冰"], ans:1,
+   fb:"影片說：會吃飯、會喝珍奶的人，都有吞藥的能力。多數人是<b>心裡緊張</b>，喉嚨跟著收緊。<br>先深呼吸、坐直、放鬆肩膀，再開始。",
+   note:"請大家先舉手猜 A、B、C、D，再由講師點答案。答對的那桌加星。<br>可延伸問：「你緊張的時候喉嚨會怎樣？」讓長輩自己說出「會縮起來」。"},
+
+  {t:"points", tag:"先認識你的藥", h:"吃藥前先看一眼：會沉、會浮、還是粉？", cols:3,
+   items:[{k:"會沉到水底",v:"錠劑、藥丸、軟膠囊（像魚油那種軟軟亮亮的）<br>→ 第一招 <b>水瓶法</b>"},
+          {k:"會浮在水面",v:"硬膠囊（兩截套起來、裡面裝粉或顆粒）<br>→ 第二招 <b>低頭法</b>"},
+          {k:"藥粉、很苦",v:"藥粉、味道重或很抗拒吃藥的人<br>→ 第三招 <b>果凍糊法</b>"}],
+   src:"重要：藥能不能剝開、磨粉、打開膠囊，每種藥不一樣，請先問藥師。",
+   note:"這頁是後面三招的「地圖」。可以拿一杯水和一顆空膠囊／維他命示範：放進水裡，大家看沉還是浮。<br>強調最下面那句：不要自己把藥磨粉或打開膠囊，有些是長效、腸溶設計，磨了會失效或傷胃。"},
+
+  {t:"video", seg:"B", tag:"影片段落 ②", h:"第一招：水瓶法",
+   watch:"看的時候請注意：<b>嘴巴</b>要怎麼包住瓶口？<b>頭</b>是抬起來還是低下去？",
+   keys:["適合：錠劑、藥丸、軟膠囊（<b>會沉</b>的藥）","準備<b>小開口</b>的寶特瓶或保溫瓶，先喝一口水潤喉","藥放舌頭上，<b>嘴唇整個包住瓶口</b>，像喝奶瓶","<b>稍微抬頭</b>用吸的把水和藥一起吞下，之後再喝約 200ml 水"],
+   note:"播完先問兩題：「嘴巴怎麼包？」（整個包住瓶口）「頭往哪？」（稍微抬頭）。<br>可請一位自願者拿寶特瓶空做動作（不放藥），大家一起看。<br>提醒：之後要喝大約一個馬克杯（200ml）的水；醫師有限制喝水量的人，依醫師指示。"},
+
+  {t:"order", tag:"排排看", h:"水瓶法：正確順序是？",
+   lead:"依序點選 1→5，點錯可按「重來」",
+   items:["準備小開口的寶特瓶或保溫瓶","先喝一口水，潤滑喉嚨","藥放舌頭上，嘴唇包住瓶口","稍微抬頭，用吸的把水和藥吞下","再喝約 200ml 的水"],
+   fb:"記法：<b>瓶、潤、包、抬、喝</b>。最後那杯水很重要，讓藥順利到胃，不會卡在食道。",
+   note:"請各桌討論 30 秒再派代表上台點，或由講師唸卡片、全班喊下一步是哪張。<br>答完帶大家一起唸口訣「瓶、潤、包、抬、喝」。"},
+
+  {t:"choice", tag:"考考你", h:"下面哪一種藥，最適合用水瓶法？",
+   q:"提示：水瓶法是給「會沉下去」的藥",
+   opts:["裝粉的硬膠囊","軟軟亮亮的軟膠囊","苦苦的藥粉","含在嘴裡的喉片"], ans:1,
+   fb:"軟膠囊（例如魚油）比水重、會沉，適合<b>水瓶法</b>。<br>硬膠囊會浮 → 低頭法；藥粉 → 果凍糊法；喉片是含著慢慢溶，本來就不是用吞的。",
+   note:"選項 D 是陷阱，也是很好的提醒：口含錠、舌下錠本來就不該吞。答完可以問：「家裡有沒有含的藥？」讓長輩分享。"},
+
+  {t:"video", seg:"C", tag:"影片段落 ③", h:"第二招：低頭法",
+   watch:"看的時候請注意：喝水之後，頭是<b>抬</b>還是<b>低</b>？為什麼？",
+   keys:["適合：硬膠囊（<b>會浮</b>在水面的藥）","先喝一口水潤喉，膠囊放舌頭上，再含<b>一小口水</b>","<b>低頭</b>吞：膠囊會往上浮、靠近喉嚨，順勢吞下","吞完再喝約 200ml 水，並<b>坐直或站著至少 30 分鐘</b>"],
+   note:"這段最重要的是「為什麼低頭」：膠囊比水輕，低頭時會往後浮到喉嚨口。可以用杯子裡浮著的膠囊示範。<br>一定要強調最後一點：吃完膠囊不要馬上躺下，至少直立 30 分鐘，避免膠囊黏在食道上造成潰瘍。睡前吃藥的長輩特別要提醒。"},
+
+  {t:"order", tag:"排排看", h:"低頭法：正確順序是？",
+   lead:"依序點選 1→5",
+   items:["先喝一口水，潤滑喉嚨","膠囊放舌頭上，含一小口水","下巴往下、低頭","低著頭把水和膠囊吞下","再喝約 200ml 水，保持直立 30 分鐘"],
+   fb:"重點在<b>「先含水、再低頭、才吞」</b>，吞完還要喝水、坐直。",
+   note:"可以請大家一起做「低頭」的動作（不放藥），講師喊口令：含水、低頭、吞。"},
+
+  {t:"choice", tag:"考考你", h:"晚上吃完膠囊，接下來最好？",
+   q:"阿嬤睡前吃了一顆膠囊，接下來她應該……",
+   opts:["馬上躺平睡覺","坐著或站著半小時","趴在桌上小睡","半躺沙發看電視"], ans:1,
+   fb:"吃完膠囊要<b>保持直立至少 30 分鐘</b>，避免膠囊黏在食道。<br>躺平、趴著、半躺都不夠直。睡前的藥，建議提早半小時吃，再去刷牙、洗臉。",
+   note:"答完問：「家裡誰是睡前吃藥的？」給實際做法：提早吃、吃完去刷牙洗臉、看一段新聞再上床。"},
+
+  {t:"video", seg:"D", tag:"影片段落 ④", h:"給家長的話＋果凍糊登場",
+   watch:"看的時候請注意：講者建議用什麼方式讓小朋友願意吃藥？",
+   keys:["藥粉或味道重的藥，可用<b>吞藥果凍糊</b>包起來","也可用布丁代替，但果凍糊包裝方便、可分次用","餵小孩吃藥要<b>多鼓勵</b>、說明吃藥是讓身體舒服","<b>不要硬灌</b>，以免嗆到，也傷感情"],
+   note:"這段講「給家長」，但對照顧長輩的家人也一樣：好好說明、多鼓勵，不要硬塞。<br>可問阿公阿嬤：「你們以前怎麼哄孫子吃藥？」長輩通常很有經驗，讓他們分享。<br>保守提醒：布丁、果汁等食物可能影響某些藥（例如有些抗生素不能配奶類），混食物前先問藥師。"},
+
+  {t:"points", tag:"照顧小撇步", h:"帶家人吃藥，用說的比用灌的有效", cols:2,
+   items:[{k:"說明原因",v:"「吃了藥，身體比較舒服，才有力氣出去玩。」"},
+          {k:"給他選擇",v:"「你要先喝水，還是先吃藥？」讓他有一點主導權。"},
+          {k:"多鼓勵",v:"吃完稱讚一句、拍拍手，下一次會更順。"},
+          {k:"不要硬灌",v:"哭鬧時灌藥容易嗆到，也會讓他更怕吃藥。"}],
+   note:"左上這句是影片裡的說法，另外三句是延伸。請長輩補充自己的「哄藥祕方」，講師寫在白板上。<br>提醒：孩子不肯吃、吐掉或藥量不確定時，回頭問醫師或藥師，不要自己加減。"},
+
+  {t:"video", seg:"E", tag:"影片段落 ⑤", h:"第三招：果凍糊法",
+   watch:"看的時候請注意：藥粉被果凍糊<b>夾</b>成幾層？",
+   keys:["準備一支<b>較深的湯匙</b>和吞藥果凍糊","先擠一層果凍糊 → 放藥粉 → <b>再蓋一層</b>，完全包住","先喝一口水潤喉，把整匙<b>吸進去</b>吞下","果凍糊開口別碰到湯匙或嘴巴，用完<b>蓋緊冷藏</b>"],
+   note:"答案：三層，像三明治（果凍、藥粉、果凍）。<br>可以帶一支湯匙和果凍糊現場示範（不放藥）。<br>提醒：保存方式依產品包裝說明為準；藥粉可不可以跟果凍糊一起吃，先問藥師。"},
+
+  {t:"order", tag:"排排看", h:"果凍糊法：正確順序是？",
+   lead:"依序點選 1→5",
+   items:["湯匙底部先擠一層果凍糊","把藥粉放在果凍糊上","再蓋一層果凍糊，完全包住","先喝一口水，再把整匙吸進嘴裡吞下","果凍糊蓋緊，放回冰箱冷藏"],
+   fb:"像做三明治：<b>果凍 → 藥粉 → 果凍</b>。包得越完整，越吃不到苦味。",
+   note:"答完可以問：「藥粉比較多怎麼辦？」（分幾次做，一匙一匙來）。"},
+
+  {t:"fill", tag:"填填看", h:"把關鍵字放回去",
+   lead:"先點一個空格，再點下面的詞；也可以直接點詞，會填進第一個空格",
+   bank:["冰箱","湯匙","直立","櫥櫃","杯緣","躺平"],
+   lines:[{pre:"果凍糊用完要蓋緊，放回",ans:"冰箱",post:"冷藏。"},
+          {pre:"擠果凍糊時，開口不要碰到",ans:"湯匙",post:"或嘴巴。"},
+          {pre:"吃完膠囊，身體要保持",ans:"直立",post:"至少 30 分鐘。"}],
+   fb:"三個字一起記：<b>冰箱、湯匙、直立</b>。<br>保存就是避免細菌滋生；坐直是保護食道。",
+   note:"可以讓各桌搶答：講師唸句子，最快喊出正確詞的那桌加星。"},
+
+  {t:"video", seg:"F", tag:"影片段落 ⑥", h:"重點總結",
+   watch:"看的時候請在心裡對一對：<b>三種藥</b>各配哪一招？",
+   keys:["錠劑、藥丸、軟膠囊（會沉）→ <b>水瓶法</b>，抬頭吸","硬膠囊（會浮）→ <b>低頭法</b>，吞後喝水、直立 30 分鐘","藥粉、怕苦的人 → <b>果凍糊法</b>，完整包覆","每一招都一樣：<b>先喝一口水潤喉</b>、吞完再補水"],
+   note:"這段很短，播完直接讓大家口頭搶答：「會沉的？」「水瓶法！」「會浮的？」「低頭法！」「藥粉？」「果凍糊！」再按揭曉重點對答案。"},
+
+  {t:"sort", tag:"分類大挑戰", h:"這些藥，各用哪一招？",
+   lead:"先點一個藥，再點下面要放的籃子；全部放好按「對答案」",
+   bins:[{id:"B",t:"水瓶法"},{id:"C",t:"低頭法"},{id:"E",t:"果凍糊法"}],
+   items:[{x:"白色小藥錠",b:"B"},{x:"魚油軟膠囊",b:"B"},{x:"圓圓的藥丸",b:"B"},
+          {x:"兩截式硬膠囊",b:"C"},{x:"益生菌硬膠囊",b:"C"},{x:"感冒藥硬膠囊",b:"C"},
+          {x:"中藥粉",b:"E"},{x:"磨好的藥粉",b:"E"},{x:"很苦的藥粉",b:"E"}],
+   fb:"<b>會沉</b>的（錠、丸、軟膠囊）→ 水瓶法；<b>會浮</b>的硬膠囊 → 低頭法；<b>藥粉</b> → 果凍糊法。",
+   note:"可以分三組，每組負責一個籃子，輪流上台放。<br>「磨好的藥粉」指藥局本來就磨好包好的；自己在家不要隨意磨藥。"},
+
+  {t:"spot", tag:"找找看哪裡不對", h:"這樣吃藥，可以嗎？",
+   lead:"逐張問大家「這樣做，可以嗎？」覺得不對就點下去，找出 4 個不對的做法",
+   need:4,
+   cards:[{x:"躺在床上配水吞藥",w:1,why:"躺著吞容易嗆到，藥也容易卡在食道。<b>改法：坐直或站著吃。</b>"},
+          {x:"先喝一口水再吞藥",d:1,ok:"先潤喉、讓食道打開，藥比較好吞。"},
+          {x:"用濃茶配藥",w:1,why:"茶、咖啡、牛奶、果汁可能影響藥效。<b>改法：用白開水配藥。</b>"},
+          {x:"吞完再喝一大杯水",d:1,ok:"約 200ml 的水，幫藥順利進到胃，不會卡在食道。"},
+          {x:"藥太大自己磨碎吃",w:1,why:"長效、腸溶的藥磨碎會失效或傷胃。<b>改法：先問藥師能不能剝、能不能磨。</b>"},
+          {x:"吃完膠囊坐著看報",d:1,ok:"保持直立 30 分鐘，膠囊不會黏在食道。"},
+          {x:"吞藥只配一小口水",w:1,why:"水太少，藥容易卡住、刺激食道。<b>改法：吞完再喝約 200ml。</b>"},
+          {x:"不懂就問拿藥藥師",d:1,ok:"藥師最清楚這顆藥能不能剝、要配什麼吃。"}],
+   fb:"四個要改的做法：<b>躺著吃、配濃茶、自己磨藥、水太少</b>。<br>記住：坐直、白開水、問藥師、喝夠水。",
+   note:"不要一次全點完。逐張唸出，請大家比 ⭕ 或 ❌，再點卡片公布。<br>點到好習慣（綠色）也要說「對，這樣很好，因為……」讓長輩被肯定。<br>醫師有限制喝水量（例如心臟、腎臟病）的長輩，喝水量依醫師指示。"},
+
+  {t:"reflect", tag:"大家來分享", h:"今天，你帶走什麼？",
+   items:[{k:"看到了什麼",v:"影片裡哪一個畫面，你印象最深？"},
+          {k:"感覺怎麼樣",v:"以前吞藥卡住時，是什麼心情？"},
+          {k:"發現了什麼",v:"哪一招最適合你或家人吃的藥？"},
+          {k:"以後怎麼做",v:"回家第一個想試、或想教誰？"}],
+   note:"一格一格問，不用每人都回答。邀請 2～3 位分享即可。<br>長輩分享以前的經驗時多肯定：「你這個方法很好，跟影片裡講的一樣。」"},
+
+  {t:"pledge", tag:"承諾牆", h:"我願意做到這幾件事",
+   items:["吃藥前先坐直","先喝一口水潤喉","會沉的藥用水瓶法","硬膠囊用低頭法","藥粉用果凍糊包好","吞完再喝一大杯水","吃完膠囊不馬上躺","不確定就問藥師"],
+   note:"請大家各選一到兩項，講師點亮。被點最多的那項，大家一起大聲唸一次。<br>可以發小卡讓長輩寫下自己的承諾帶回家，貼在藥盒旁邊。"},
+
+  {t:"section", tag:"", h:"吞藥不用怕，<br>找對方法就好",
+   lead:"會沉 → 水瓶法｜會浮 → 低頭法｜藥粉 → 果凍糊法<br>藥能不能剝、能不能磨、能配什麼吃，<b>問拿藥的藥師最準</b>。",
+   note:"收尾肯定長輩：「你們每天把藥吃好，就是在照顧自己，也是在照顧全家。」<br>提醒大家：回家可以教家人、教孫子，你們就是最好的老師。<br>如有在地資源（社區藥局、醫院用藥諮詢窗口），可以在這裡補充介紹。"},
+
+  {t:"score", h:"今天大家一起拿到",
+   note:"公布星星數，全班一起鼓掌。若有分組計分，可以在這裡頒發小獎品。"}
+  ]
+};
+
+/* =====================  引擎  ===================== */
+{
+const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
+const stage=$("#stage"), S=DECK.slides;
+let cur=0, stars=0, maxStars=0;
+const gotStar=new Set();
+const fmt=t=>Math.floor(t/60)+":"+String(t%60).padStart(2,"0");
+const segOf=id=>SEGS.find(s=>s.id===id);
+const ytUrl=s=>`https://www.youtube.com/watch?v=${VID}&t=${s.s}s`;
+const L="ABCD";
+const shuffle=(a,seedFix)=>{const b=a.map((x,i)=>[x,i]);for(let i=b.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[b[i],b[j]]=[b[j],b[i]];}
+  if(seedFix&&b.every((p,i)=>p[1]===i)){b.push(b.shift());}return b;};
+
+function star(i){ if(gotStar.has(i))return; gotStar.add(i); stars++; $("#stars").textContent="⭐ "+stars; }
+function popup(kind,title,html){
+  setTimeout(()=>{const a=$("#ans"); const t=$(".ttl",a); t.className="ttl "+kind; t.innerHTML=title; $(".msg",a).innerHTML=html; a.classList.add("on"); $("#ansok").focus();},800);
+}
+function timeline(seg){
+  const idx=SEGS.findIndex(s=>s.id===seg);
+  return `<div class="tl">${SEGS.map((s,i)=>`<div class="${i===idx?"cur":i<idx?"done":""}">${fmt(s.s)} ${s.t}</div>`).join("")}</div>`;
+}
+const head=d=>`${d.tag?`<span class="tag">${d.tag}</span>`:""}<h1>${d.h}</h1>${d.lead&&d.t!=="section"?`<p class="lead">${d.lead}</p>`:""}`;
+
+const R={
+  cover:d=>`<span class="pill">${d.pill}</span><h1>${d.h}</h1><p class="lead">${d.lead}</p>
+    <div class="pills3">${d.three.map(x=>`<div>${x[0]}<small>${x[1]}</small></div>`).join("")}</div><div class="meta">${d.meta}</div>`,
+  section:d=>`<h1>${d.h}</h1><p class="lead">${d.lead}</p>`,
+  video:d=>{const s=segOf(d.seg);return `${timeline(d.seg)}${head(d)}
+    <div class="vwrap"><div class="vleft">
+      <button class="poster" data-play style="background-image:url(https://i.ytimg.com/vi/${VID}/hqdefault.jpg)"><span class="play"><span><i></i>播放這一段</span></span></button>
+      <div class="range">影片 ${fmt(s.s)} ～ ${s.e?fmt(s.e):"結束"}</div></div>
+    <div class="vright"><div class="watch">${d.watch}</div>
+      <div class="keys hide">${d.keys.map(k=>`<div class="k">${k}</div>`).join("")}</div>
+      <button class="btn alt reveal" data-reveal>看完了，揭曉本段重點</button></div></div>`;},
+  points:d=>`${head(d)}<div class="grid" style="grid-template-columns:repeat(${d.cols},minmax(0,1fr))">${d.items.map(x=>`<div class="pt"><h3>${x.k}</h3><p>${x.v}</p></div>`).join("")}</div>${d.src?`<div class="src">${d.src}</div>`:""}`,
+  choice:d=>`${head(d)}<div class="q">${d.q}</div><div class="opts">${d.opts.map((o,i)=>`<button class="opt" data-i="${i}"><span class="L">${L[i]}</span><span>${o}</span></button>`).join("")}</div>`,
+  vote:d=>`${head(d)}<div class="q">${d.q}</div><div class="opts">${d.opts.map((o,i)=>`<button class="opt" data-i="${i}"><span class="L">${L[i]}</span><span>${o}</span><span class="cnt" data-c="${i}">0</span></button>`).join("")}</div>`,
+  order:d=>`${head(d)}<div class="ord">${shuffle(d.items,true).map(([x,i])=>`<button class="it" data-i="${i}"><span class="n"></span><span>${x}</span></button>`).join("")}</div><div class="btns"><button class="btn ghost" data-reset>重來</button></div>`,
+  fill:d=>`${head(d)}<div class="lines">${d.lines.map((l,i)=>`<div class="ln">${l.pre}<button class="blank" data-b="${i}">　　</button>${l.post}</div>`).join("")}</div>
+    <div class="bank">${shuffle(d.bank).map(([w])=>`<button class="chip" data-w="${w}">${w}</button>`).join("")}</div><div class="btns"><button class="btn ghost" data-reset>重來</button></div>`,
+  sort:d=>`${head(d)}<div class="chips">${shuffle(d.items).map(([x,i])=>`<button class="chip" data-i="${i}">${x.x}</button>`).join("")}</div>
+    <div class="bins">${d.bins.map(b=>`<div class="bin" data-bin="${b.id}" role="button" tabindex="0"><b>${b.t}</b></div>`).join("")}</div>
+    <div class="btns"><button class="btn" data-check>對答案</button><button class="btn ghost" data-reset>重來</button></div>`,
+  spot:d=>`${head(d)}<div class="cards">${d.cards.map((c,i)=>`<button class="sc" data-i="${i}">${c.x}</button>`).join("")}</div><div class="bar">已找到 <b class="found">0</b> / ${d.need} 個不對的做法。點卡片看說明。</div>`,
+  reflect:d=>`${head(d)}<div class="ref">${d.items.map(x=>`<div class="card"><h3>${x.k}</h3><p>${x.v}</p></div>`).join("")}</div>`,
+  pledge:d=>`${head(d)}<div class="pl">${d.items.map(x=>`<button>${x}</button>`).join("")}</div>`,
+  score:d=>`<h1>${d.h}</h1><div style="flex:1;display:grid;place-items:center;text-align:center"><div><div class="big" id="final">⭐ 0</div><p class="lead" style="margin-top:20px" id="finalT"></p><p class="lead">謝謝大家，回家記得教家人這 3 招！</p></div></div>`
+};
+
+const BIND={
+  video(el,d){
+    $("[data-play]",el).onclick=()=>openVid(segOf(d.seg));
+    $("[data-reveal]",el).onclick=e=>{$(".keys",el).classList.remove("hide");e.target.remove();};
+  },
+  choice(el,d,i){
+    let done=false;
+    $$(".opt",el).forEach(b=>b.onclick=()=>{ if(done)return; done=true;
+      const k=+b.dataset.i, ok=k===d.ans;
+      b.classList.add(ok?"right":"wrong"); setTimeout(()=>$$(".opt",el)[d.ans].classList.add("right"),600);
+      if(ok)star(i);
+      popup(ok?"g":"r", ok?"答對了！⭐":"再想想，答案是 "+L[d.ans], d.fb);
+    });
+  },
+  vote(el){
+    $$(".opt",el).forEach(b=>b.onclick=e=>{const c=$(".cnt",b); let n=+c.textContent;
+      if(e.target===c&&n>0)n--; else n++; c.textContent=n;});
+  },
+  order(el,d,i){
+    let seq=[];
+    const reset=()=>{seq=[];$$(".it",el).forEach(b=>{b.className="it";$(".n",b).textContent="";});};
+    $$(".it",el).forEach(b=>b.onclick=()=>{
+      if(b.classList.contains("picked")||seq.length===d.items.length)return;
+      seq.push(+b.dataset.i); b.classList.add("picked"); $(".n",b).textContent=seq.length;
+      if(seq.length===d.items.length){
+        const ok=seq.every((v,k)=>v===k);
+        $$(".it",el).forEach(x=>{const pos=seq.indexOf(+x.dataset.i);x.classList.add(pos===+x.dataset.i?"right":"wrong");});
+        if(ok)star(i);
+        popup(ok?"g":"r", ok?"順序全對！⭐":"差一點，正確順序是：", (ok?"":"<ol>"+d.items.map(x=>`<li>${x}</li>`).join("")+"</ol>")+d.fb);
+      }
+    });
+    $("[data-reset]",el).onclick=reset;
+  },
+  fill(el,d,i){
+    let act=0;
+    const blanks=$$(".blank",el);
+    const mark=()=>blanks.forEach((b,k)=>b.classList.toggle("act",k===act));
+    const check=()=>{ if(!blanks.every(b=>b.dataset.v))return;
+      let ok=true; blanks.forEach((b,k)=>{const r=b.dataset.v===d.lines[k].ans; ok=ok&&r; b.classList.add(r?"right":"wrong");});
+      if(ok)star(i);
+      popup(ok?"g":"r", ok?"全部填對！⭐":"有地方再想想", (ok?"":"正確答案："+d.lines.map(l=>`<b>${l.ans}</b>`).join("、")+"<br>")+d.fb);
+    };
+    blanks.forEach((b,k)=>b.onclick=()=>{ if(b.dataset.v){ const w=b.dataset.v; delete b.dataset.v; b.textContent="　　"; b.className="blank"; const c=$(`.chip[data-w="${w}"]`,el); c&&c.classList.remove("used"); } act=k; mark(); });
+    $$(".bank .chip",el).forEach(c=>c.onclick=()=>{ if(c.classList.contains("used"))return;
+      let k=blanks[act]&&!blanks[act].dataset.v?act:blanks.findIndex(b=>!b.dataset.v); if(k<0)return;
+      blanks[k].dataset.v=c.dataset.w; blanks[k].textContent=c.dataset.w; c.classList.add("used");
+      act=blanks.findIndex(b=>!b.dataset.v); mark(); check(); });
+    $("[data-reset]",el).onclick=()=>{blanks.forEach(b=>{delete b.dataset.v;b.textContent="　　";b.className="blank";});$$(".bank .chip",el).forEach(c=>c.classList.remove("used"));act=0;mark();};
+    mark();
+  },
+  sort(el,d,i){
+    let sel=null; const home=$(".chips",el);
+    $$(".chips .chip",el).forEach(c=>c.onclick=()=>{ if(sel)sel.classList.remove("sel"); sel=c===sel?null:c; sel&&sel.classList.add("sel"); });
+    $$(".bin",el).forEach(b=>{const put=()=>{ if(!sel)return; sel.classList.remove("sel","right","wrong"); b.appendChild(sel); sel=null; };
+      b.onclick=e=>{ if(e.target.classList.contains("chip")&&e.target.parentNode===b){ if(sel)sel.classList.remove("sel"); sel=e.target; sel.classList.add("sel"); return;} put(); };
+      b.onkeydown=e=>{if(e.key==="Enter")put();};});
+    $("[data-check]",el).onclick=()=>{
+      const all=$$(".chip",el); if(home.children.length){popup("n","還有藥沒放進籃子","請把上面剩下的藥，也放進合適的籃子。");return;}
+      let ok=true; all.forEach(c=>{const r=c.parentNode.dataset.bin===d.items[+c.dataset.i].b; ok=ok&&r; c.classList.remove("sel"); c.classList.add(r?"right":"wrong");});
+      if(ok)star(i);
+      popup(ok?"g":"r", ok?"全部分對！⭐":"紅色的放錯了，再移一移", d.fb);
+    };
+    $("[data-reset]",el).onclick=()=>{ $$(".chip",el).forEach(c=>{c.className="chip";home.appendChild(c);}); sel=null; };
+  },
+  spot(el,d,i){
+    let found=0; const bar=$(".bar",el);
+    $$(".sc",el).forEach(b=>b.onclick=()=>{ const c=d.cards[+b.dataset.i];
+      if(c.w){ if(!b.classList.contains("w")){b.classList.add("w");b.insertAdjacentHTML("beforeend",'<span class="mk">❌</span>');found++;}
+        bar.innerHTML=`❌ <b>${c.x}</b>：${c.why}　（已找到 ${found} / ${d.need}）`;
+        if(found===d.need){star(i);popup("g","4 個都找到了！⭐",d.fb);} }
+      else { if(!b.classList.contains("d")){b.classList.add("d");b.insertAdjacentHTML("beforeend",'<span class="mk">⭕</span>');}
+        bar.innerHTML=`⭕ <b>${c.x}</b>：這是好習慣！${c.ok}　（已找到 ${found} / ${d.need}）`; }
+    });
+  },
+  pledge(el){ $$(".pl button",el).forEach(b=>b.onclick=()=>b.classList.toggle("on")); },
+  score(){}
+};
+
+S.forEach((d,i)=>{
+  const el=document.createElement("section");
+  el.className="slide "+(d.t==="cover"?"cover":d.t==="section"?"section":"");
+  el.innerHTML=R[d.t](d); stage.appendChild(el);
+  BIND[d.t]&&BIND[d.t](el,d,i);
+  if(["choice","order","fill","sort","spot"].includes(d.t))maxStars++;
+});
+const slides=$$(".slide",stage);
+
+function go(n){
+  cur=Math.max(0,Math.min(S.length-1,n));
+  slides.forEach((s,k)=>s.classList.toggle("on",k===cur));
+  $("#pg").textContent=(cur+1)+" / "+S.length;
+  $("#note div").innerHTML=S[cur].note||"";
+  if(S[cur].t==="score"){ $("#final").textContent="⭐ "+stars; $("#finalT").textContent=`全部互動題共 ${maxStars} 顆星`; }
+  try{history.replaceState(null,"","#p"+(cur+1));}catch(e){}
+}
+function fit(){ const v=$("#viewport"); const s=Math.min(v.clientWidth/1600,v.clientHeight/900); stage.style.transform=`translate(-50%,-50%) scale(${s})`; }
+function openVid(s){
+  const src=`https://www.youtube-nocookie.com/embed/${VID}?start=${s.s}${s.e?"&end="+s.e:""}&autoplay=1&rel=0&modestbranding=1&playsinline=1`;
+  const v=$("#vid"); $(".frame",v).innerHTML=`<iframe src="${src}" allow="autoplay; encrypted-media; fullscreen; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin" title="影片段落"></iframe>`;
+  $(".vt",v).textContent=`播放中：${s.t}（${fmt(s.s)}～${s.e?fmt(s.e):"結束"}）　若出現錯誤畫面，請按右邊按鈕 →`;
+  $(".yt",v).href=ytUrl(s); v.classList.add("on");
+}
+function closeVid(){ const v=$("#vid"); $(".frame",v).innerHTML=""; v.classList.remove("on"); }
+function buildToc(){
+  $("#toc .seg").innerHTML=S.map((d,i)=>{const s=d.seg&&segOf(d.seg);
+    const label=d.t==="cover"?"封面":d.t==="score"?"星星總結":(d.h||"").replace(/<br>/g," ");
+    return `<button class="${s?"v":""}" data-go="${i}">${i+1}. ${s?`🎬 ${fmt(s.s)}｜`:""}${label}</button>`;}).join("");
+  $$("#toc [data-go]").forEach(b=>b.onclick=()=>{go(+b.dataset.go);$("#toc").classList.remove("on");});
+}
+const anyOv=()=>$$(".ov.on").length>0;
+$("#prev").onclick=()=>go(cur-1); $("#next").onclick=()=>go(cur+1);
+$("#ansok").onclick=()=>$("#ans").classList.remove("on");
+$("#btoc").onclick=()=>$("#toc").classList.add("on"); $("#tocx").onclick=()=>$("#toc").classList.remove("on");
+$("#vidx").onclick=closeVid;
+$("#bnote").onclick=()=>$("#note").classList.toggle("on");
+const fs=()=>{try{document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen();}catch(e){}};
+$("#bfs").onclick=fs;
+addEventListener("keydown",e=>{
+  if(e.key==="Escape"){ $("#ans").classList.remove("on"); $("#toc").classList.remove("on"); closeVid(); return; }
+  if(anyOv())return;
+  if(e.key==="ArrowRight"||e.key==="PageDown"||(e.key===" "&&e.target===document.body)){e.preventDefault();go(cur+1);}
+  else if(e.key==="ArrowLeft"||e.key==="PageUp"){e.preventDefault();go(cur-1);}
+  else if(e.key==="n"||e.key==="N")$("#note").classList.toggle("on");
+  else if(e.key==="f"||e.key==="F")fs();
+});
+addEventListener("resize",fit);
+buildToc(); fit();
+const h=+(location.hash.match(/^#p(\d+)$/)||[])[1]; go(h?h-1:0);
+window.__deck={S,go,get stars(){return stars},maxStars};
+}
+</script>
+</body>
+</html>
